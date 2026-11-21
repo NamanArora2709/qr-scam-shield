@@ -14,12 +14,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Copy dependencies first for Docker layer caching
-COPY requirements.txt .
-
-# Install dependencies (CPU optimized)
+# Install lightweight CPU-only PyTorch first (saves 2.5GB download and keeps RAM under 200MB)
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+    pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+# Copy dependencies and install remaining packages
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy all project files
 COPY . .
