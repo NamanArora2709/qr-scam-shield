@@ -1,0 +1,17 @@
+# Ignore large raw training datasets (not needed for production inference)
+dataset/
+YOLO Dataset/
+dataset_features.csv
+
+# Ignore local Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore local virtual environments & IDEs
+venv/
+env/
+.vscode/
+.idea/
+.git/

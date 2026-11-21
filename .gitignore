@@ -1,0 +1,20 @@
+# Ignore heavy raw training datasets (models are already trained & stored in models/)
+dataset/
+YOLO Dataset/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Environment & IDE
+.env
+venv/
+env/
+.vscode/
+.idea/
+
+# OS specific
+.DS_Store
+Thumbs.db
