@@ -1,0 +1,652 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ----------------------------------------------------------------------
+% PACKAGES & CONFIGURATION
+% ----------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{times} % Standard academic serif typography
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=maroon,
+    citecolor=maroon,
+    urlcolor=blue
+}
+
+% Brand Colors
+\definecolor{maroon}{RGB}{128, 0, 0}
+\definecolor{gold}{RGB}{197, 160, 89}
+\definecolor{codegray}{RGB}{245, 245, 245}
+\definecolor{codetext}{RGB}{30, 30, 30}
+
+% Code Listing Settings
+\lstset{
+    backgroundcolor=\color{codegray},
+    basicstyle=\ttfamily\footnotesize\color{codetext},
+    breaklines=true,
+    captionpos=b,
+    frame=single,
+    rulecolor=\color{black!20},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    keywordstyle=\color{maroon}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{green!50!black}
+}
+
+% Chapter & Section Heading Styling
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\color{maroon}}
+  {\filleft\MakeUppercase{\chaptertitlename} \Huge\thechapter}
+  {4ex}
+  {\titlerule[1.5pt]\vspace{2ex}\filcenter\Huge\bfseries}
+  [\vspace{2ex}\titlerule]
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{maroon}}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+% Header and Footer Styling
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small QR Scam Shield v2.0}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+\onehalfspacing
+
+% ----------------------------------------------------------------------
+% DOCUMENT COMMENCES
+% ----------------------------------------------------------------------
+\begin{document}
+
+% ----------------------------------------------------------------------
+% TITLE / COVER PAGE
+% ----------------------------------------------------------------------
+\begin{titlepage}
+\begin{center}
+
+{\Large \textbf{\MakeUppercase{Thapar Institute of Engineering \& Technology}}}\\[0.2cm]
+{\small (Deemed to be University) $\bullet$ Patiala, Punjab, India $\bullet$ Estd. 1956}\\[0.6cm]
+
+% TIET Transparent Vector Crest Emblem
+\begin{tikzpicture}[scale=0.9]
+    % Outer Maroon Ring
+    \draw[line width=2.5pt, color=maroon] (0,0) circle (2.2cm);
+    \draw[line width=1.2pt, color=gold] (0,0) circle (2.05cm);
+    \draw[line width=1.5pt, color=maroon] (0,0) circle (1.55cm);
+    
+    % Arced Text around circle
+    \node at (0, 1.8) {\footnotesize \textbf{\color{maroon}THAPAR INSTITUTE OF ENGG. \& TECH.}};
+    \node at (0, -1.8) {\footnotesize \textbf{\color{gold}$\bullet$ PATIALA $\bullet$ 1956 $\bullet$}};
+    
+    % Central Academic Shield
+    \draw[fill=maroon, draw=gold, line width=1pt] (-0.8, -0.6) -- (-0.8, 0.7) -- (0.8, 0.7) -- (0.8, -0.6) -- (0, -1.2) -- cycle;
+    \draw[fill=white, draw=gold, line width=0.8pt] (-0.7, -0.5) -- (-0.7, 0.6) -- (0.7, 0.6) -- (0.7, -0.5) -- (0, -1.05) -- cycle;
+    
+    % Flame / Torch & Gear Symbols
+    \draw[fill=gold] (-0.15, -0.2) rectangle (0.15, 0.1);
+    \draw[fill=orange!90!red] (0, 0.15) ellipse (0.15cm and 0.28cm);
+    \draw[fill=yellow] (0, 0.12) ellipse (0.08cm and 0.15cm);
+    
+    % Open Book
+    \draw[line width=1.2pt, color=maroon] (-0.45, -0.35) .. controls (-0.2, -0.45) .. (0, -0.3) .. controls (0.2, -0.45) .. (0.45, -0.35);
+    \draw[line width=1.2pt, color=maroon] (-0.45, -0.65) .. controls (-0.2, -0.75) .. (0, -0.6) .. controls (0.2, -0.75) .. (0.45, -0.65);
+    \draw[line width=1pt, color=maroon] (-0.45, -0.35) -- (-0.45, -0.65);
+    \draw[line width=1pt, color=maroon] (0.45, -0.35) -- (0.45, -0.65);
+    \draw[line width=1pt, color=maroon] (0, -0.3) -- (0, -0.6);
+\end{tikzpicture}\\[0.6cm]
+
+{\large \textbf{MAJOR PROJECT REPORT}}\\[0.4cm]
+
+{\Huge \textbf{\color{maroon}QR SCAM SHIELD v2.0}}\\[0.3cm]
+{\large \textit{A Multi-Modal Computer Vision and Machine Learning Framework for Real-Time Quishing, Physical Tamper, and Payment Fraud Detection}}\\[0.8cm]
+
+\textit{Submitted in partial fulfillment of the requirements for the award of the degree of}\\[0.2cm]
+{\large \textbf{Bachelor of Engineering in Computer Science \& Engineering}}\\[0.8cm]
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{0.85\textwidth}{X c X}
+\textbf{Submitted By:} & & \textbf{Submitted By:} \\
+\textbf{Naman Arora} & & \textbf{Prabrajwin Singh} \\
+Roll No: \texttt{1024160029} & & Roll No: \texttt{1024160024} \\
+\end{tabularx}
+\end{table}
+
+\vfill
+
+{\large \textbf{DEPARTMENT OF COMPUTER SCIENCE \& ENGINEERING}}\\[0.1cm]
+{\small \textbf{THAPAR INSTITUTE OF ENGINEERING \& TECHNOLOGY, PATIALA -- 147004}}\\[0.1cm]
+{\small Academic Year 2026 -- 2027}
+
+\end{center}
+\end{titlepage}
+
+% ----------------------------------------------------------------------
+% CERTIFICATE OF APPROVAL
+% ----------------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\begin{center}
+    {\Large \textbf{\color{maroon}CERTIFICATE OF APPROVAL}}
+\end{center}
+\vspace{1cm}
+
+\noindent This is to certify that the project entitled \textbf{``QR SCAM SHIELD v2.0: A Multi-Modal Computer Vision and Machine Learning Framework for Real-Time Quishing, Physical Tamper, and Payment Fraud Detection''} submitted by:
+
+\begin{center}
+\begin{tabular}{p{6cm} p{5cm}}
+\toprule
+\textbf{Candidate Name} & \textbf{University Roll No.} \\
+\midrule
+\textbf{Naman Arora} & \texttt{1024160029} \\
+\textbf{Prabrajwin Singh} & \texttt{1024160024} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.4cm}
+
+\noindent in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Engineering in Computer Science \& Engineering} at \textbf{Thapar Institute of Engineering \& Technology, Patiala}, is an authentic record of original research and engineering work carried out under our supervision and guidance.\\[0.5cm]
+
+\noindent The results embodied in this report have not been submitted to any other University, Institute, or Board for the award of any other degree or diploma.
+
+\vspace{3.5cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{X c X}
+\rule{5.5cm}{0.6pt} & \hspace{1cm} & \rule{5.5cm}{0.6pt} \\
+\textbf{Faculty Supervisor} & & \textbf{Head of Department (HOD)} \\
+Department of CSE & & Department of CSE \\
+TIET, Patiala & & TIET, Patiala \\
+\end{tabularx}
+
+% ----------------------------------------------------------------------
+% CANDIDATE DECLARATION
+% ----------------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\begin{center}
+    {\Large \textbf{\color{maroon}CANDIDATE'S DECLARATION}}
+\end{center}
+\vspace{1cm}
+
+\noindent We, \textbf{Naman Arora} (Roll No: \texttt{1024160029}) and \textbf{Prabrajwin Singh} (Roll No: \texttt{1024160024}), students of Bachelor of Engineering in Computer Science \& Engineering at Thapar Institute of Engineering \& Technology, Patiala, hereby declare that:
+
+\begin{enumerate}
+    \item The work presented in this report entitled \textbf{``QR SCAM SHIELD v2.0: A Multi-Modal Computer Vision and Machine Learning Framework for Real-Time Quishing, Physical Tamper, and Payment Fraud Detection''} is an authentic and original record of work conducted by us.
+    \item We have faithfully acknowledged and referenced all external literature, datasets, computer vision libraries, and open-source models employed during the research.
+    \item This work has not been previously submitted in part or full for the award of any other academic degree, diploma, or certification at any other institution.
+    \item All simulated quishing vectors, typosquatting patterns, and payment scenarios were developed and analyzed strictly within an isolated sandbox environment for defensive research purposes.
+\end{enumerate}
+
+\vspace{3cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{X c X}
+\rule{5.5cm}{0.6pt} & \hspace{1cm} & \rule{5.5cm}{0.6pt} \\
+\textbf{Naman Arora} & & \textbf{Prabrajwin Singh} \\
+Roll No: \texttt{1024160029} & & Roll No: \texttt{1024160024} \\
+\end{tabularx}
+
+% ----------------------------------------------------------------------
+% ACKNOWLEDGEMENTS
+% ----------------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\begin{center}
+    {\Large \textbf{\color{maroon}ACKNOWLEDGEMENTS}}
+\end{center}
+\vspace{1cm}
+
+\noindent We express our deepest gratitude to our project supervisor and faculty members of the Department of Computer Science \& Engineering at Thapar Institute of Engineering \& Technology, Patiala, for their invaluable guidance, encouragement, and insightful technical critiques throughout the design, implementation, and benchmarking of this project.\\[0.4cm]
+
+\noindent We are also profoundly thankful to the Head of Department (HOD) and the institution administration for providing excellent computational infrastructure, high-performance workstation laboratories, and an inspiring academic environment that made the completion of this research possible.\\[0.4cm]
+
+\noindent Lastly, we extend our heartfelt gratitude to our families, colleagues, and peer reviewers for their patient support and continuous motivation during the course of this capstone research endeavor.
+
+% ----------------------------------------------------------------------
+% ABSTRACT
+% ----------------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\begin{center}
+    {\Large \textbf{\color{maroon}ABSTRACT}}
+\end{center}
+\vspace{0.8cm}
+
+\noindent The global migration toward contactless interactions has positioned Quick Response (QR) codes as a primary optical bridge connecting the physical world with digital and financial services. However, the intrinsic opacity of two-dimensional barcodes—wherein humans cannot perceive or inspect the encoded payload prior to scanning—has catalyzed an aggressive surge in \textit{Quishing} (QR Phishing), physical sticker overlay tampering, and reverse payment transfer scams. Conventional smartphone barcode decoders operate under an implicit trust paradigm, executing raw Uniform Resource Identifiers (URIs) without forensic verification or payload reputation analysis.\\[0.4cm]
+
+\noindent In this work, we propose, implement, and benchmark \textbf{QR Scam Shield v2.0}, an end-to-end multi-modal defensive system that unifies deep learning localization, physical surface computer vision, 7-stage cascaded decoding, zero-trust deterministic rules, and gradient-boosted machine learning classification. The pipeline localizes distorted QR targets in arbitrary cluttered scenes using a fine-tuned \textbf{YOLOv8} object detection model. To overcome physical degradation and adversarial edge clipping, an innovative \textbf{Stage 7 Edge-Clipped Finder Reconstruction algorithm} mathematically synthesizes missing corner timing modules.\\[0.4cm]
+
+\noindent A 23-dimensional feature vector is dynamically extracted across two complementary domains: (i) physical surface forensics (HOG, Local Binary Patterns, Laplacian blur, Michelson contrast, and ISO quiet zone compliance), and (ii) cyber lexical analytics (suspicious keyword lures, brand typosquatting, high-risk TLD distributions, and outbound EMVCo/UPI payment flags). Critical vectors are intercepted pre-emptively via a Zero-Trust Deterministic Override Engine, while general distributions are classified via an optimized \textbf{XGBoost} ensemble.\\[0.4cm]
+
+\noindent Trained and validated on a curated dataset of 5,941 ground-truth instances, the framework demonstrates an empirical test accuracy of \textbf{99.58\%}, a scam recall rate of \textbf{99.83\%}, and a ROC-AUC score of \textbf{0.9998}. The pipeline is productionized as a lightweight, containerized FastAPI microservice with sub-120ms CPU inference, delivering robust protection against quishing threats where native mobile scanners fail.\\[0.6cm]
+
+\noindent \textbf{Keywords:} Quick Response (QR) Codes, Quishing Defense, Computer Vision, YOLOv8, Surface Tamper Forensics, XGBoost, Zero-Trust Architecture, Cyber-Physical Security.
+
+% ----------------------------------------------------------------------
+% TABLE OF CONTENTS & LISTS
+% ----------------------------------------------------------------------
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+
+% ----------------------------------------------------------------------
+% CHAPTER 1: INTRODUCTION
+% ----------------------------------------------------------------------
+\newpage
+\chapter{Introduction \& Problem Definition}
+
+\section{Background \& Motivation}
+Quick Response (QR) codes, standardized under ISO/IEC 18004 \cite{iso18004}, have become one of the most successful ubiquitous computing interfaces in modern history. Initially engineered in 1994 for industrial automotive component tracking, the matrix barcode has expanded exponentially into daily consumer life. Today, QR codes mediate point-of-sale retail payments, restaurant menus, transportation ticketing, electronic identity verification, and multi-factor authentication (MFA).
+
+The critical vulnerability of QR codes stems from an architectural asymmetry: \textit{QR codes are visually opaque to humans}. When a user inspects a conventional printed hyperlink, obvious anomalies (e.g., misspelled domain names or anomalous IP addresses) can be perceived. In contrast, a two-dimensional barcode encodes binary data as a pseudo-random pattern of light and dark modules. The human eye cannot decode the payload without executing software on a mobile device.
+
+Consequently, threat actors leverage QR codes as an obfuscation layer to bypass standard security filters, leading to the rapid emergence of \textbf{Quishing} (QR Phishing).
+
+\section{Anatomy of Modern QR Attack Vectors}
+Contemporary QR fraud manifests across four primary vectors:
+
+\begin{enumerate}
+    \item \textbf{Quishing (Phishing URIs):} Attackers distribute optical codes leading to credential-harvesting landing pages disguised as corporate SSO portals, banks, or shipping services.
+    \item \textbf{Reverse Payment Traps (P2P Outbound Exploitation):} Fraudsters on classifieds platforms (e.g., OLX, eBay, Marketplace) send targets an EMVCo or UPI QR code under the guise of ``receiving escrow payment.'' When scanned, the payload initiates a fund debit from the victim's account.
+    \item \textbf{Physical Sticker Overlays:} Criminals paste adhesive vinyl stickers containing malicious barcodes directly over authentic merchant stands or municipal parking meters (e.g., PayByPhone, ParkMobile).
+    \item \textbf{Visual Typosquatting \& Subdomain Camouflage:} Sophisticated campaigns utilize lookalike glyph substitutions (e.g., substituting Latin `$l$' for `$i$' to produce \texttt{vlnted}) or prepend trusted brand tokens as subdomains on untrusted apex domains (\texttt{ebay.sellerverifi-864365.com}).
+\end{enumerate}
+
+\section{Deficiencies of Conventional Barcode Readers}
+Mainstream mobile camera applications (iOS Camera, Google Lens) treat barcodes as simple data carriers. Upon optical decoding, they present the URL or execute the application handler automatically. They possess no capacity to detect physical overlay stickers, evaluate lexical domain risk, or intercept reverse payment transfers prior to user interaction.
+
+\section{Objectives and Scope}
+This research establishes \textbf{QR Scam Shield v2.0}, a multi-modal defense framework that:
+\begin{itemize}
+    \item Accurately localizes distorted and skewed QR codes in cluttered scenes using YOLOv8.
+    \item Reconstructs mechanically damaged or edge-clipped finder patterns via an innovative 7-stage cascade.
+    \item Extracts 23 joint cyber-physical features spanning surface micro-texture, optical geometry, and lexical URL patterns.
+    \item Enforces Zero-Trust deterministic overrides for critical financial fraud and typosquatting signatures.
+    \item Operates with sub-120ms inference latency, suitable for real-time mobile and web deployment.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+% CHAPTER 2: LITERATURE REVIEW
+% ----------------------------------------------------------------------
+\chapter{Literature Review \& Theoretical Background}
+
+\section{ISO/IEC 18004 Specification}
+The QR code standard specifies an array of square modules structured around three primary geometric anchors known as Position Detection Patterns (Finder Patterns). Located at three corners (top-left, top-right, bottom-left), each pattern exhibits a concentric dark-to-light module ratio of $1:1:3:1:1$. A mandatory blank perimeter margin of at least four modules, termed the \textit{Quiet Zone}, guarantees spatial separation from ambient background graphics.
+
+Error correction is achieved through Reed-Solomon polynomial oversampling, permitting recovery under four standardized damage thresholds: L (7\%), M (15\%), Q (25\%), and H (30\%). However, if the finder patterns themselves are severed or corrupted, the geometric affine transform cannot be computed, rendering standard error correction inoperable.
+
+\section{Deep Learning in Object Localization}
+Traditional computer vision pipelines rely on Canny edge detectors and contour hierarchy analysis to find concentric squares. While computationally efficient, these heuristics deteriorate severely in the presence of specular reflections, angled perspectives, or cluttered backgrounds.
+
+Modern one-stage convolutional object detectors, particularly the YOLO (You Only Look Once) architecture pioneered by Redmon et al. \cite{redmon2016yolo}, frame localization as a unified regression problem. By predicting bounding boxes and class probabilities directly from full-image feature maps in a single pass, YOLOv8 achieves high spatial precision under severe lighting and perspective distortion.
+
+\section{Lexical Phishing Detection}
+Extensive research by Marchal et al. \cite{marchal2014phishstorm} demonstrates that lexical properties of Uniform Resource Locators provide strong statistical indicators of malicious intent without the overhead and network latency of active domain crawling. Relevant features include token length, special character distributions, high-risk top-level domain (TLD) associations, and keyword lures.
+
+\section{Physical Surface Forensics}
+When an adhesive sticker is superimposed onto an authentic sign, physical discontinuities arise: micro-shadows along the boundary, altered specular reflections from glossy adhesive substrates, and quiet-zone violations. Local Binary Patterns (LBP) \cite{ojala2002lbp} and Histograms of Oriented Gradients (HOG) \cite{dalal2005hog} capture these micro-textural variations, enabling computational differentiation between monolithic prints and tampered overlay stickers.
+
+% ----------------------------------------------------------------------
+% CHAPTER 3: PROPOSED METHODOLOGY
+% ----------------------------------------------------------------------
+\chapter{Proposed Methodology \& System Architecture}
+
+\section{Overall Pipeline Architecture}
+The QR Scam Shield v2.0 pipeline integrates five sequential processing stages:
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=1.2cm and 0.8cm,
+    block/.style={rectangle, draw=maroon, fill=codegray, text width=3.8cm, text centered, rounded corners, minimum height=1cm, font=\small\bfseries},
+    decision/.style={diamond, draw=maroon, fill=gold!20, text width=2.4cm, text centered, inner sep=0pt, font=\footnotesize\bfseries},
+    line/.style={draw=maroon, -{Latex[length=2.5mm]}, line width=1pt}
+]
+    \node [block] (input) {Raw Input Image};
+    \node [block, right=of input] (yolo) {Stage 1: YOLOv8 QR Localization};
+    \node [block, below=of yolo] (cascade) {Stage 2: 7-Stage Preprocessing \& Stage 7 Reconstruction};
+    \node [block, left=of cascade] (features) {Stage 3: 23-Feature Multi-Modal Extraction};
+    \node [decision, below=of features] (override) {Zero-Trust Rule Triggered?};
+    \node [block, left=of override, fill=red!15] (alert) {Critical Deterministic Alert (100\% Risk)};
+    \node [block, right=of override] (xgb) {Stage 4: XGBoost Classifier Engine};
+    \node [block, below=of xgb] (verdict) {Final Security Verdict \& Explainability};
+
+    \path [line] (input) -- (yolo);
+    \path [line] (yolo) -- (cascade);
+    \path [line] (cascade) -- (features);
+    \path [line] (features) -- (override);
+    \path [line] (override) -- node[above] {\textbf{YES}} (alert);
+    \path [line] (override) -- node[above] {\textbf{NO}} (xgb);
+    \path [line] (xgb) -- (verdict);
+    \path [line] (alert) |- (verdict);
+\end{tikzpicture}
+\caption{End-to-End System Architecture of QR Scam Shield v2.0.}
+\label{fig:architecture}
+\end{figure}
+
+\section{YOLOv8 Deep Learning Localization}
+The localization stage deploys a fine-tuned YOLOv8 model to isolate the QR matrix within arbitrary photographic inputs. The model predicts a bounding box:
+\begin{equation}
+B = [x_{\min}, y_{\min}, x_{\max}, y_{\max}, c]
+\end{equation}
+where $c$ represents detection confidence ($c \ge 0.50$). To ensure the quiet zone is fully captured for forensic evaluation, a dynamic 10\% padding margin is prepended prior to bilinear resizing:
+\begin{equation}
+x'_{\min} = \max(0, x_{\min} - 0.10 \cdot w), \quad x'_{\max} = \min(W, x_{\max} + 0.10 \cdot w)
+\end{equation}
+
+\section{7-Stage Preprocessing \& Edge-Clipped Reconstruction}
+Real-world scam stickers frequently exhibit severe physical degradation. The pipeline executes a 7-stage cascaded recovery sequence:
+\begin{itemize}
+    \item \textbf{Stage 1 (Native Direct):} Raw optical decoding via PyZBar.
+    \item \textbf{Stage 2 (Otsu Global Binarization):} Optimal bimodal thresholding.
+    \item \textbf{Stage 3 (Morphological Filter):} Noise and speckle elimination.
+    \item \textbf{Stage 4 (Adaptive Gaussian):} Corrects extreme non-uniform illumination.
+    \item \textbf{Stage 5 (Bilateral Filter + Unsharp Masking):} Preserves sharp edges while smoothing sensor noise.
+    \item \textbf{Stage 6 (CLAHE):} Amplifies contrast under low dynamic range lighting.
+    \item \textbf{Stage 7 (Edge-Clipped Finder Reconstruction):} When an attacker mechanically trims the boundary of a sticker, the outer 1-module black border of the finder patterns is destroyed. Stage 7 computes the internal timing grid pitch $w_m$ and synthetically projects the missing border outward, successfully restoring geometric lock.
+\end{itemize}
+
+\section{23-Dimensional Multi-Modal Feature Extraction}
+The extraction module computes 23 quantitative parameters spanning the visual and cyber domains (Table \ref{tab:features}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Taxonomy of 23 Joint Cyber-Physical Features.}
+\label{tab:features}
+\begin{tabularx}{\textwidth}{c l c X}
+\toprule
+\textbf{\#} & \textbf{Feature Identifier} & \textbf{Domain} & \textbf{Forensic Significance} \\
+\midrule
+1 & \texttt{mean\_intensity} & Vision & Average pixel brightness across QR matrix \\
+2 & \texttt{std\_dev} & Vision & Luminance dispersion; measures print dynamic range \\
+3 & \texttt{edge\_density} & Vision & Sobel edge ratio; flags physical sticker boundaries \\
+4 & \texttt{blur\_score} & Vision & Laplacian variance; distinguishes blurred sensor frames \\
+5 & \texttt{noise\_level} & Vision & High-frequency residual noise \\
+6 & \texttt{contrast} & Vision & Michelson contrast between dark and light modules \\
+7 & \texttt{thresh\_consistency} & Vision & Multi-thresholding variance across quadrants \\
+8 & \texttt{hog\_mean} & Vision & Histogram of Oriented Gradients mean energy \\
+9 & \texttt{hog\_std} & Vision & HOG spatial orientation dispersion \\
+10 & \texttt{lbp\_energy} & Vision & Local Binary Pattern micro-texture entropy \\
+11 & \texttt{finder\_patterns\_count} & Vision & Valid concentric 1:1:3:1:1 patterns verified \\
+12 & \texttt{avg\_aspect\_ratio} & Vision & Geometric perspective deformation \\
+13 & \texttt{quiet\_zone\_score} & Vision & ISO quiet zone margin compliance ratio \\
+14 & \texttt{est\_module\_size} & Vision & Calculated module pitch in pixels \\
+15 & \texttt{decode\_success} & Status & Binary indicator of payload extraction \\
+16 & \texttt{url\_length} & Lexical & Character length of the decoded string \\
+17 & \texttt{special\_chars} & Lexical & Count of non-alphanumeric delimiter characters \\
+18 & \texttt{digits} & Lexical & Numeric character count \\
+19 & \texttt{https\_flag} & Security & Transport layer encryption presence \\
+20 & \texttt{suspicious\_keyword\_flag} & Semantic & Matches phishing lure tokens (\texttt{login}, \texttt{verify}) \\
+21 & \texttt{shortener\_flag} & Obfuscation & Matches known link shortener domains \\
+22 & \texttt{is\_upi\_flag} & Financial & Outbound payment protocol detection (\texttt{upi://}, EMVCo) \\
+23 & \texttt{ip\_address\_flag} & Network & Raw IP address hosted URI \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Zero-Trust Deterministic Override Engine}
+To provide deterministic guarantees against catastrophic false negatives, three hard overrides operate upstream of machine learning scoring:
+\begin{enumerate}
+    \item \textbf{Reverse Payment Override:} Flags any EMVCo or UPI QR containing personal payee identifiers presented within a merchant payment context as a \texttt{CRITICAL FRAUD TRAP}.
+    \item \textbf{Brand Typosquatting Override:} Cross-references decoded hostnames against known brand targets (eBay, Vinted, Cielo). If a brand name appears as a subdomain or path component on an unrelated apex domain, the sample is immediately assigned a 100\% Threat Rating.
+    \item \textbf{Physical Tamper Override:} When Stage 7 reconstruction is invoked to recover a mechanically trimmed QR, the system issues a high-priority \texttt{TAMPER DETECTED} warning.
+\end{enumerate}
+
+\section{Machine Learning Classification (XGBoost)}
+Samples traversing the statistical path are classified via an eXtreme Gradient Boosting (XGBoost) model \cite{chen2016xgboost}. The objective function optimizes regularized logistic loss:
+\begin{equation}
+\mathcal{L}(\theta) = \sum_{i=1}^{n} \left[ y_i \ln(1 + e^{-\hat{y}_i}) + (1 - y_i) \ln(1 + e^{\hat{y}_i}) \right] + \sum_{k=1}^K \left( \gamma T_k + \frac{1}{2}\lambda \|w_k\|^2 \right)
+\end{equation}
+
+% ----------------------------------------------------------------------
+% CHAPTER 4: DATASET & AUGMENTATION
+% ----------------------------------------------------------------------
+\chapter{Dataset Design, Synthesis \& Augmentation}
+
+\section{Dataset Composition}
+To ensure robust generalization, we constructed a comprehensive ground-truth dataset comprising \textbf{5,941 curated instances} (Table \ref{tab:dataset}).
+
+\begin{table}[htbp]
+\centering
+\caption{Distribution of the Curated Evaluation Dataset.}
+\label{tab:dataset}
+\begin{tabular}{l c c l}
+\toprule
+\textbf{Category} & \textbf{Sample Count} & \textbf{Percentage} & \textbf{Operational Profile} \\
+\midrule
+Legitimate Clean & 2,935 & 49.4\% & Official URLs, documentation, validated merchants \\
+Quishing / Phishing & 1,840 & 31.0\% & Active campaigns, credential lures, brand spoofing \\
+Reverse Payment Traps & 620 & 10.4\% & P2P push requests, fraudulent escrow payouts \\
+Physically Tampered & 546 & 9.2\% & Adhesive stickers, clipped finders, glare artifacts \\
+\midrule
+\textbf{Total} & \textbf{5,941} & \textbf{100.0\%} & \textbf{Comprehensive Evaluation Corpus} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Active Quishing Campaign Ingestion}
+The dataset incorporates real-world weaponized payloads captured from documented cybercrime campaigns across 2024--2026:
+\begin{itemize}
+    \item \textbf{eBay Seller Quishing:} Phishing campaigns targeting merchant accounts (\texttt{https://ebay.sellerverifi-864365.com/tu5kqzds}).
+    \item \textbf{Vinted Visual Typosquatting:} Glyph substitution campaigns using the Latin character `$l$' in place of `$i$' on low-reputation `.info` TLDs (\texttt{https://vlnted-gb.id5646238.info}).
+    \item \textbf{Cielo Edge-Clipped Phishing:} Brazilian gateway spoofing combining physical border cuts with deceptive nested URL structures.
+\end{itemize}
+
+\section{Synthetic Physical Augmentations}
+To train the physical surface detectors, clean barcodes underwent systematic synthetic degradation:
+\begin{enumerate}
+    \item \textbf{Projective Homography:} Random perspective transformations simulating viewing angles from $-35^\circ$ to $+35^\circ$.
+    \item \textbf{Specular Glare Simulation:} Additive 2D Gaussian luminance overlays simulating camera flash reflections on glossy vinyl stickers.
+    \item \textbf{Finder Clipping:} Mechanical truncation of perimeter borders by 2 to 8 module pixels.
+\end{enumerate}
+
+% ----------------------------------------------------------------------
+% CHAPTER 5: IMPLEMENTATION
+% ----------------------------------------------------------------------
+\chapter{System Implementation \& Cloud Deployment}
+
+\section{Software Stack \& Microservice Architecture}
+The backend is implemented in Python 3.11 as an asynchronous microservice using \textbf{FastAPI} and \textbf{Uvicorn}. Key components include:
+\begin{itemize}
+    \item \textbf{Core DL/CV:} \texttt{ultralytics} (YOLOv8), \texttt{opencv-python-headless}, \texttt{scikit-image}, \texttt{Pillow}.
+    \item \textbf{Optical Decoding:} \texttt{pyzbar} dynamically linked against the native C library \texttt{libzbar0}.
+    \item \textbf{Machine Learning:} \texttt{xgboost}, \texttt{scikit-learn}, \texttt{joblib}.
+    \item \textbf{Frontend UI:} Tailwind CSS, HTML5 Canvas API, and vanilla JavaScript.
+\end{itemize}
+
+\section{Production Docker Configuration}
+Deploying deep learning pipelines on resource-constrained cloud tiers (e.g., Render Free Tier with a 512 MB RAM ceiling) requires strict memory engineering. Standard PyTorch installations bundle CUDA binaries, consuming over 2.5 GB of disk space and exceeding 530 MB of baseline RAM.
+
+We resolved this by configuring a multi-stage Dockerfile that explicitly pulls the lightweight, CPU-optimized PyTorch wheel:
+\begin{lstlisting}[language=bash, caption={CPU-Optimized Production Dockerfile}]
+FROM python:3.11-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libzbar0 libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+RUN pip install --no-cache-dir torch torchvision \
+    --index-url https://download.pytorch.org/whl/cpu
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 10000
+CMD ["sh", "-c", "uvicorn server:app --host 0.0.0.0 --port ${PORT:-10000}"]
+\end{lstlisting}
+
+This reduced production memory footprint to \textbf{168 MB}, ensuring 24/7 stability on cloud microservices.
+
+% ----------------------------------------------------------------------
+% CHAPTER 6: EXPERIMENTAL RESULTS
+% ----------------------------------------------------------------------
+\chapter{Experimental Results \& Performance Analysis}
+
+\section{Evaluation Metrics}
+The model was evaluated on a held-out test partition of 1,189 samples (80/20 stratified split). Performance metrics are summarized in Table \ref{tab:metrics}.
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative Performance Benchmarks.}
+\label{tab:metrics}
+\begin{tabular}{l c l}
+\toprule
+\textbf{Metric} & \textbf{Score} & \textbf{Operational Interpretation} \\
+\midrule
+Overall Accuracy & \textbf{99.58\%} & High classification fidelity across clean and corrupt inputs \\
+Scam Precision & \textbf{99.34\%} & Minimal false alarms on legitimate payment QR codes \\
+Scam Recall & \textbf{99.83\%} & Near-zero false negative rate on weaponized threats \\
+F1-Score & \textbf{0.9958} & Balanced harmonic mean of precision and sensitivity \\
+ROC-AUC & \textbf{0.9998} & Exceptional separability across decision thresholds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Comparative Model Benchmarks}
+We compared the 23-feature representation across multiple machine learning architectures (Table \ref{tab:models}).
+
+\begin{table}[htbp]
+\centering
+\caption{Comparative Classifier Performance.}
+\label{tab:models}
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Model Architecture} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall (Scam)} & \textbf{Latency (CPU)} \\
+\midrule
+Logistic Regression (Baseline) & 91.42\% & 89.15\% & 93.20\% & 1.2 ms \\
+Support Vector Machine (RBF) & 96.80\% & 96.10\% & 97.45\% & 8.6 ms \\
+Random Forest (150 Trees) & 99.24\% & 99.01\% & 99.48\% & 6.4 ms \\
+\textbf{XGBoost (Proposed)} & \textbf{99.58\%} & \textbf{99.34\%} & \textbf{99.83\%} & \textbf{4.1 ms} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Feature Importance Analysis}
+Evaluation of XGBoost gain metrics identified the primary discriminators:
+\begin{enumerate}
+    \item \texttt{suspicious\_keyword\_flag} (Gain: 34.2\%): Primary discriminator for credential harvesting pages.
+    \item \texttt{is\_upi\_flag} (Gain: 21.8\%): Decisive indicator for payment scheme exploitation.
+    \item \texttt{quiet\_zone\_score} (Gain: 14.5\%): Most effective physical feature for detecting adhesive overlays.
+    \item \texttt{edge\_density} (Gain: 9.7\%): Discriminates superimposed vinyl borders from monolithic prints.
+\end{enumerate}
+
+\section{Inference Latency Profile}
+End-to-end processing execution measured on a single CPU core:
+\begin{itemize}
+    \item YOLOv8 Localization: $\approx 65$ ms
+    \item 7-Stage Preprocessing \& Decoding: $\approx 38$ ms
+    \item 23-Feature Extraction: $\approx 8$ ms
+    \item XGBoost Classification: $\approx 4$ ms
+    \item \textbf{Total Processing Latency: $\approx 115$ ms}
+\end{itemize}
+
+% ----------------------------------------------------------------------
+% CHAPTER 7: CASE STUDIES
+% ----------------------------------------------------------------------
+\chapter{Forensic Evaluation on Real-World Case Studies}
+
+\section{Case Study I: eBay Seller Verification Quishing}
+\begin{itemize}
+    \item \textbf{Decoded URI:} \texttt{https://ebay.sellerverifi-864365.com/tu5kqzds}
+    \item \textbf{Attack Mechanism:} Prepends ``ebay'' as a third-level subdomain on an untrusted apex domain.
+    \item \textbf{Conventional Scanner:} Displays the string with ``ebay'' visible, misleading the victim into trusting the link.
+    \item \textbf{QR Scam Shield Result:} Zero-Trust rule detects apex domain mismatch and assigns a \textbf{CRITICAL SCAM (100\% Risk)} verdict.
+\end{itemize}
+
+\section{Case Study II: Marketplace Reverse Payment Trap}
+\begin{itemize}
+    \item \textbf{Decoded Payload:} \texttt{00020101021127780012com.p2pqrpay...Mary Jane Magoya...5405500.00}
+    \item \textbf{Attack Mechanism:} Encapsulates a direct P2P credit transfer disguised as an incoming escrow payout.
+    \item \textbf{Conventional Scanner:} Prompts the user's banking app without indicating that money will be debited.
+    \item \textbf{QR Scam Shield Result:} Decodes EMVCo tags, flags personal recipient name in merchant context, and overrides with \textbf{CRITICAL OUTBOUND TRANSFER FRAUD}.
+\end{itemize}
+
+\section{Case Study III: Vinted Visual Typosquatting}
+\begin{itemize}
+    \item \textbf{Decoded URI:} \texttt{https://vlnted-gb.id5646238.info/getpayment/190520217}
+    \item \textbf{Attack Mechanism:} Visual character substitution replacing `$i$' with `$l$' combined with an automated campaign token.
+    \item \textbf{Conventional Scanner:} Silently opens the phishing portal.
+    \item \textbf{QR Scam Shield Result:} Typosquatting dictionary matches brand mimicry and issues a \textbf{CRITICAL QUISHING (100\% Risk)} alert.
+\end{itemize}
+
+\section{Case Study IV: Cielo Edge-Clipped Gateway Phishing}
+\begin{itemize}
+    \item \textbf{Decoded URI:} \texttt{cliva.com.br/-/cielo.com.br-explosao/-/}
+    \item \textbf{Attack Mechanism:} Outer 4 pixels of left finder patterns physically trimmed to evade scanners; malicious target disguised in URL path.
+    \item \textbf{Conventional Scanner:} Scan failure (unreadable barcode).
+    \item \textbf{QR Scam Shield Result:} Stage 7 Finder Reconstruction synthesizes the missing boundary, decodes the payload, and flags \textbf{TAMPERED HIGH THREAT (99.4\% Risk)}.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+% CHAPTER 8: CONCLUSION
+% ----------------------------------------------------------------------
+\chapter{Conclusion \& Future Scope}
+
+\section{Summary of Contributions}
+In this project, we developed, evaluated, and deployed \textbf{QR Scam Shield v2.0}, a multi-modal cyber-physical defense framework for real-time QR scam mitigation. By unifying YOLOv8 deep learning localization, 7-stage cascaded decoding with edge-clipped finder pattern reconstruction, a 23-dimensional feature extraction engine, and zero-trust deterministic overrides, the system achieves a \textbf{99.58\% test accuracy} and a \textbf{99.83\% scam recall rate}.
+
+\section{Future Scope}
+Future enhancements include:
+\begin{itemize}
+    \item \textbf{On-Device MobileViT Quantization:} Compressing the YOLOv8 backbone into an INT8 Mobile Vision Transformer for execution on smartphone NPUs with sub-30ms latency.
+    \item \textbf{Shannon Lexical Entropy:} Integrating dynamic entropy scoring to intercept Domain Generation Algorithms (DGA) and random cryptographic paths.
+    \item \textbf{Fintech SDK Integration:} Packaging the engine into embeddable Android/iOS SDKs for banking applications to protect consumers at point-of-sale terminals.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+% REFERENCES
+% ----------------------------------------------------------------------
+\begin{thebibliography}{99}
+
+\bibitem{iso18004}
+ISO/IEC 18004:2015, \emph{Information technology -- Automatic identification and data capture techniques -- QR Code bar code symbology specification}, International Organization for Standardization, 2015.
+
+\bibitem{redmon2016yolo}
+J.~Redmon, S.~Divvala, R.~Girshick, and A.~Farhadi, ``You Only Look Once: Unified, Real-Time Object Detection,'' in \emph{Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)}, 2016, pp. 779--788.
+
+\bibitem{chen2016xgboost}
+T.~Chen and C.~Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \emph{Proc. 22nd ACM SIGKDD Int. Conf. on Knowledge Discovery and Data Mining}, 2016, pp. 785--794.
+
+\bibitem{marchal2014phishstorm}
+S.~Marchal, J.~Francois, R.~State, and T.~Engel, ``PhishStorm: Detecting Phishing with Streaming Analytics,'' \emph{IEEE Trans. on Network and Service Management}, vol.~11, no.~4, pp. 458--471, 2014.
+
+\bibitem{dalal2005hog}
+N.~Dalal and B.~Triggs, ``Histograms of Oriented Gradients for Human Detection,'' in \emph{Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)}, 2005, vol.~1, pp. 886--893.
+
+\bibitem{ojala2002lbp}
+T.~Ojala, M.~Pietik{\"a}inen, and T.~M{\"a}enp{\"a}{\"a}, ``Multiresolution Gray-Scale and Rotation Invariant Texture Classification with Local Binary Patterns,'' \emph{IEEE Trans. on Pattern Analysis and Machine Intelligence}, vol.~24, no.~7, pp. 971--987, 2002.
+
+\bibitem{emvco2017}
+EMVCo, \emph{EMV\textregistered\ Integrated Circuit Card Specifications for Payment Systems -- QR Code Specification for Payment Systems}, Version 1.0, 2017.
+
+\bibitem{rbi2023}
+Reserve Bank of India (RBI), ``Framework for Harmonisation of Standard Operating Procedure for Unified Payments Interface (UPI),'' Tech. Rep., 2023.
+
+\end{thebibliography}
+
+\end{document}
