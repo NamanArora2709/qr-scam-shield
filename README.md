@@ -49,43 +49,47 @@ Quick Response (QR) codes have become ubiquitous for retail payments, restaurant
 
 ```mermaid
 flowchart TD
-    A[Input Image / Webcam Stream] --> B[YOLOv8 Deep Learning Detector]
-    B -->|QR Bounding Box Found| C{Touches Image Boundary?}
-    B -->|0 Detections| D[Full-Frame Synthetic Quiet Zone Fallback]
+    A["Input Image / Webcam Stream"] --> B["YOLOv8 Deep Learning Detector"]
+    B -->|"QR Bounding Box Found"| C{"Touches Image Boundary?"}
+    B -->|"0 Detections"| D["Full-Frame Synthetic Quiet Zone Fallback"]
     
-    D -->|Decode Succeeded| E[Padded & Exact Crop Candidates]
-    D -->|Decode Failed| F[🚨 Status: NO_QR_DETECTED]
-    C -->|Yes: x=0 or y=0| E
-    C -->|No: Fully Centered| E
+    D -->|"Decode Succeeded"| E["Padded & Exact Crop Candidates"]
+    D -->|"Decode Failed"| F["Status: NO_QR_DETECTED"]
+    C -->|"Yes: x=0 or y=0"| E
+    C -->|"No: Fully Centered"| E
     
-    E --> G[Cascaded 7-Stage Decoding Engine]
-    subgraph "7-Stage Decoder Pipeline"
-        G1[Stage 1: PyZBar Raw] --> G2[Stage 2: OpenCV Detector]
-        G2 --> G3[Stage 3: Quiet Zone Synthetic Padding]
-        G3 --> G4[Stage 4: CLAHE Contrast Equalization]
-        G4 --> G5[Stage 5: Laplacian Sharpening]
-        G5 --> G6[Stage 6: Adaptive Gaussian Thresholding]
-        G6 --> G7[Stage 7: Edge-Clipped Finder Reconstruction]
+    E --> G["Cascaded 7-Stage Decoding Engine"]
+    subgraph S1 ["7-Stage Decoder Pipeline"]
+        G1["Stage 1: PyZBar Raw"] --> G2["Stage 2: OpenCV Detector"]
+        G2 --> G3["Stage 3: Quiet Zone Synthetic Padding"]
+        G3 --> G4["Stage 4: CLAHE Contrast Equalization"]
+        G4 --> G5["Stage 5: Laplacian Sharpening"]
+        G5 --> G6["Stage 6: Adaptive Gaussian Thresholding"]
+        G6 --> G7["Stage 7: Edge-Clipped Finder Reconstruction"]
     end
-    G --> H[Decoded Payload String]
+    G --> H["Decoded Payload String"]
     
-    E --> I[Computer Vision Physical Preprocessing]
-    I --> J[Forensic & Structural Feature Extraction (22 Features)]
-    H --> K[Payload Feature Extraction (Domain/P2P/Typos/TLDs)]
+    E --> I["Computer Vision Physical Preprocessing"]
+    I --> J["Forensic & Structural Feature Extraction (22 Features)"]
+    H --> K["Payload Feature Extraction (Domain/P2P/Typos/TLDs)"]
     
-    J & K --> L{Zero-Trust Threat Engine}
-    L -->|Reverse Payment P2P Trap| M[🚨 SCAM: 99.85% Probability]
-    L -->|Subdomain/Apex/Path Brand Spoof| M
-    L -->|Visual Typosquatting e.g. vlnted| M
-    L -->|Abuse TLD + Campaign ID| M
-    L -->|Truncated Finder / Tamper Occlusion| N[🚨 TAMPERED / CLIPPED QR: 98.5%]
-    L -->|No Deterministic Threat| O[XGBoost Gradient Boosted Classifier]
+    J --> L{"Zero-Trust Threat Engine"}
+    K --> L
+    L -->|"Reverse Payment P2P Trap"| M["SCAM: 99.85% Probability"]
+    L -->|"Subdomain/Apex/Path Brand Spoof"| M
+    L -->|"Visual Typosquatting (vlnted)"| M
+    L -->|"Abuse TLD + Campaign ID"| M
+    L -->|"Truncated Finder / Tamper"| N["TAMPERED / CLIPPED QR: 98.5%"]
+    L -->|"No Deterministic Threat"| O["XGBoost Gradient Boosted Classifier"]
     
-    O -->|Class 1: Malicious| M
-    O -->|Class 0 & Actionable URL| P[✅ SAFE / LEGITIMATE: 0.06%]
-    O -->|Class 0 & Non-URL Token| Q[ℹ️ RAW DATA / CRYPTIC TOKEN]
+    O -->|"Class 1: Malicious"| M
+    O -->|"Class 0 & Actionable URL"| P["SAFE / LEGITIMATE: 0.06%"]
+    O -->|"Class 0 & Non-URL Token"| Q["RAW DATA / CRYPTIC TOKEN"]
     
-    M & N & P & Q --> R[Streamlit Dual-Mode Security Dashboard]
+    M --> R["FastAPI REST API / Web UI"]
+    N --> R
+    P --> R
+    Q --> R
 ```
 
 ---
